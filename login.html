@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – Mentor–Mentee Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* Dropdown menu styling */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background-color: white;
+      min-width: 160px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+      z-index: 1000;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .dropdown-menu li a {
+      color: black;
+      padding: 10px 14px;
+      text-decoration: none;
+      display: block;
+    }
+
+    .dropdown-menu li a:hover {
+      background-color: #f1f1f1;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="images/logo.png" alt="Christ University Logo">
+      <h1>Mentor–Mentee</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="login.html" class="active">Login</a></li>
+        <!-- ✅ Register dropdown -->
+        <li class="dropdown">
+          <a href="#">Register Now ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="mentee/register.html">Register as Mentee</a></li>
+            <li><a href="mentor/register.html">Register as Mentor</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Login Options -->
+  <section class="login-options">
+    <h1>Login</h1>
+    <p>Select your role to continue</p>
+    <div class="login-cards">
+      <a href="mentee/login.html" class="login-card">Student Login</a>
+      <a href="mentor/login.html" class="login-card">Mentor Login</a>
+    </div>
+
+    <!-- Register prompt -->
+    <div class="register-prompt">
+      <p>
+        Don’t have an account? 
+        <a href="mentee/register.html">Register as Student</a> | 
+        <a href="mentor/register.html">Register as Mentor</a>
+      </p>
+    </div>
+  </section>
+</body>
+</html>

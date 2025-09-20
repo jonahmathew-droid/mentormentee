@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentee Registration – Mentor–Mentee Portal</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .error-message {
+      color: red;
+      font-size: 0.85em;
+      margin-top: 4px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="../images/logo.png" alt="Christ University Logo">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../login.html" class="active">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Registration Section -->
+  <section class="form-section">
+    <div class="form-container">
+      <h1>Mentee Registration</h1>
+      <p class="form-subtitle">Fill out the form to create your mentee account</p>
+
+      <form action="#" method="post" class="form-card" id="menteeForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="studentId">Student ID</label>
+          <input type="text" id="studentId" name="studentId" placeholder="Enter your Student ID" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Create a password" required>
+        </div>
+
+        <div class="form-group">
+          <label for="mentorSelect">Choose a Mentor</label>
+          <select id="mentorSelect" name="mentor_id" required>
+            <option value="">Loading mentors...</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-main">Register</button>
+      </form>
+
+      <p class="form-footer">
+        Already have an account? 
+        <a href="../mentee/login.html">Login as Mentee</a>
+      </p>
+    </div>
+  </section>
+
+  <script>
+  // Load mentors dynamically from backend
+  async function loadMentors() {
+    try {
+      const res = await fetch("http://localhost:5000/api/mentors");
+      const mentors = await res.json();
+
+      const mentorSelect = document.getElementById("mentorSelect");
+      mentorSelect.innerHTML = "";
+
+      if (mentors.length === 0) {
+        mentorSelect.innerHTML = "<option>No mentors available</option>";
+      } else {
+        mentors.forEach(mentor => {
+          const option = document.createElement("option");
+          option.value = mentor.id; // ✅ this sends mentor.id correctly
+          option.textContent = `${mentor.name} (${mentor.mentor_code})`;
+          mentorSelect.appendChild(option);
+        });
+      }
+    } catch (err) {
+      console.error("Error loading mentors:", err);
+      document.getElementById("mentorSelect").innerHTML = "<option>Error loading mentors</option>";
+    }
+  }
+
+  // Handle form submission
+  document.getElementById("menteeForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const data = {
+      name: document.getElementById("name").value,
+      register_number: document.getElementById("studentId").value,  // ✅ FIXED (was student_id)
+      email: document.getElementById("email").value,
+      password: document.getElementById("password").value,
+      mentor_id: document.getElementById("mentorSelect").value
+    };
+
+    try {
+      const res = await fetch("http://localhost:5000/api/mentees/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      if (res.ok) {
+        alert("✅ Mentee registered successfully");
+        window.location.href = "../mentee/login.html";
+      } else {
+        alert("❌ " + result.message);
+      }
+    } catch (err) {
+      console.error(err);
+      alert("⚠️ Server error, please try again");
+    }
+  });
+
+  // Load mentors when page opens
+  window.onload = loadMentors;
+</script>
+
+    
+</body>
+</html>

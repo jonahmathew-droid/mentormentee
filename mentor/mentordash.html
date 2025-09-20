@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mentor Dashboard – Mentor–Mentee Portal</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+  <div class="mentor-dashboard">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div class="profile-section">
+        <img id="mentorAvatar" src="../images/default-profile.png" alt="Avatar" />
+        <div>
+          <div id="mentorSidebarName" class="profile-name"></div>
+          <div id="mentorSidebarRole" class="profile-role">Mentor</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#" class="sidebar-link active" data-section="dashboardMain">Dashboard</a></li>
+          <li><a href="#" class="sidebar-link" data-section="messagesSection">Messages</a></li>
+          <li><a href="#" class="sidebar-link" data-section="calendarSection">Calendar</a></li>
+          <li><a href="#" class="sidebar-link" data-section="sessionsSection">Sessions</a></li>
+        </ul>
+        <hr>
+        <ul>
+          <li><a href="#" class="sidebar-link" data-section="personalSection">Personal Info</a></li>
+          <li><a href="#" class="sidebar-link" data-section="securitySection">Login & Security</a></li>
+        </ul>
+      </nav>
+      <div class="faq-link"><a href="#">FAQ & Support</a></div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <!-- Dashboard/welcome -->
+      <section id="dashboardMain" class="dashboard-section active">
+        <div class="welcome-card">
+          <div>
+            <h2>Welcome Back, <span id="mentorMainName"></span></h2>
+            <p>View mentees, manage sessions, and share your resources from the dashboard.</p>
+          </div>
+          <img src="../images/Mentoring-graphic.png" alt="Welcome illustration" class="welcome-img"/>
+        </div>
+        <div class="cards-row">
+          <div class="mentees-card">
+            <h3>Your Mentees</h3>
+            <div id="menteeList" class="card-list"></div>
+          </div>
+          <div class="sessions-card">
+            <h3>Upcoming Sessions</h3>
+            <div id="mentorSessionCards" class="card-list"></div>
+          </div>
+        </div>
+        <div class="resources-card">
+          <h3>Resources Shared</h3>
+          <div id="resourcesList" class="card-list"></div>
+        </div>
+      </section>
+
+      <!-- Messages -->
+      <section id="messagesSection" class="dashboard-section">
+        <h2>Messages</h2>
+        <div id="messagesContent">Coming soon: chat and messaging!</div>
+      </section>
+
+      <!-- Calendar -->
+      <section id="calendarSection" class="dashboard-section">
+        <h2>Calendar</h2>
+        <p>Your sessions and events will appear here.</p>
+      </section>
+
+      <!-- Sessions -->
+      <section id="sessionsSection" class="dashboard-section">
+        <h2>Sessions</h2>
+        <ul id="mentorSessionListTab" class="card-list"></ul>
+      </section>
+
+      <!-- Personal Info -->
+      <section id="personalSection" class="dashboard-section">
+        <h2>Your Info</h2>
+        <p><strong>Name:</strong> <span id="mentorInfoName"></span></p>
+        <p><strong>Email:</strong> <span id="mentorInfoEmail"></span></p>
+        <p><strong>Department:</strong> <span id="mentorInfoDept"></span></p>
+      </section>
+
+      <!-- Login & Security -->
+      <section id="securitySection" class="dashboard-section">
+        <h2>Login & Security</h2>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </section>
+    </main>
+  </div>
+  <script>
+    // Sidebar navigation
+    document.querySelectorAll('.sidebar-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+        document.querySelectorAll('.dashboard-section').forEach(s => s.classList.remove('active'));
+        this.classList.add('active');
+        document.getElementById(this.dataset.section).classList.add('active');
+      });
+    });
+
+    // Fetch and show dashboard data
+    async function loadDashboard() {
+      const mentorId = localStorage.getItem("mentorId");
+      if (!mentorId) {
+        window.location.href = "mentorlogin.html";
+        return;
+      }
+      try {
+        const res = await fetch(`http://localhost:5000/api/mentors/dashboard/${mentorId}`);
+        const data = await res.json();
+        if (!res.ok) return;
+        // Profile sidebar and welcome
+        document.getElementById("mentorSidebarName").textContent = data.mentor.name;
+        document.getElementById("mentorMainName").textContent = data.mentor.name;
+        document.getElementById("mentorInfoName").textContent = data.mentor.name;
+        document.getElementById("mentorInfoEmail").textContent = data.mentor.email;
+        document.getElementById("mentorInfoDept").textContent = data.mentor.department;
+        // Mentees
+        const menteeList = document.getElementById("menteeList");
+        menteeList.innerHTML = "";
+        if (data.mentees && data.mentees.length) {
+          data.mentees.forEach(m => {
+            const d = document.createElement("div");
+            d.className = "mentee-info-card";
+            d.innerHTML = `<strong>${m.name}</strong><br><span>${m.email}</span>`;
+            menteeList.appendChild(d);
+          });
+        } else {
+          menteeList.innerHTML = "<div>No mentees assigned.</div>";
+        }
+        // Sessions
+        const mentorSessionCards = document.getElementById("mentorSessionCards");
+        mentorSessionCards.innerHTML = "";
+        if (data.sessions && data.sessions.length) {
+          data.sessions.forEach(s => {
+            const d = document.createElement("div");
+            d.className = "session-info-card";
+            d.innerHTML = `
+              <div><span class="session-days">${sessionDays(s.date)} Days Left</span></div>
+              <strong>${s.date}, ${s.time}</strong>
+              <div>${s.mode} Session</div>
+            `;
+            mentorSessionCards.appendChild(d);
+          });
+        } else {
+          mentorSessionCards.innerHTML = "<div>No upcoming sessions</div>";
+        }
+        // Resources shared
+        const resourcesList = document.getElementById("resourcesList");
+        resourcesList.innerHTML = "";
+        if (data.resources && data.resources.length) {
+          data.resources.forEach(r => {
+            const d = document.createElement("div");
+            d.className = "resource-card";
+            d.innerHTML = `<strong>${r.title}</strong> <a href="${r.link}" target="_blank">Open</a>`;
+            resourcesList.appendChild(d);
+          });
+        } else {
+          resourcesList.innerHTML = "<div>No resources shared.</div>";
+        }
+        // Sessions tab
+        const mentorSessionListTab = document.getElementById("mentorSessionListTab");
+        mentorSessionListTab.innerHTML = "";
+        if (data.sessions && data.sessions.length) {
+          data.sessions.forEach(s => {
+            const li = document.createElement("li");
+            li.textContent = `${s.date} - ${s.time} (${s.mode})`;
+            mentorSessionListTab.appendChild(li);
+          });
+        }
+      } catch (err) {}
+    }
+    function sessionDays(dateStr) {
+      const today = new Date();
+      const d = new Date(dateStr);
+      const days = Math.ceil((d-today)/(1000*60*60*24));
+      return days > 0 ? days : "Today";
+    }
+    function logout() {
+      localStorage.removeItem("mentorId");
+      window.location.href = "mentorlogin.html";
+    }
+    window.onload = loadDashboard;
+  </script>
+</body>
+</html>

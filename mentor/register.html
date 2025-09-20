@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentor Registration – Mentor–Mentee Portal</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* Inline feedback styling */
+    .error-message {
+      color: red;
+      font-size: 0.85em;
+      margin-top: 4px;
+      display: none;
+    }
+    .success-message {
+      color: green;
+      font-size: 0.85em;
+      margin-top: 4px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="../images/logo.png" alt="Christ University Logo">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../login.html" class="active">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Registration Section -->
+  <section class="form-section">
+    <div class="form-container">
+      <h1>Mentor Registration</h1>
+      <p class="form-subtitle">Fill out the form to create your mentor account</p>
+
+      <form action="#" method="post" class="form-card" id="mentorForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="mentorId">Mentor ID</label>
+          <input type="text" id="mentorId" name="mentorId" placeholder="Enter your Mentor ID" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required>
+          <small class="error-message" id="emailError">Please enter a valid email (e.g., mentor@christuniversity.in)</small>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Create a password" required>
+          <small class="error-message" id="passwordError">
+            Password must be at least 8 characters, include an uppercase letter, a number, and a special character.
+          </small>
+          <small class="success-message" id="passwordSuccess">Strong password ✅</small>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" required>
+          <small class="error-message" id="confirmPasswordError">Passwords do not match.</small>
+        </div>
+
+        <button type="submit" class="btn-main">Register</button>
+      </form>
+
+      <p class="form-footer">
+        Already have an account? 
+        <a href="../mentor/login.html">Login as Mentor</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Validation Script -->
+  <script>
+  const email = document.getElementById("email");
+  const emailError = document.getElementById("emailError");
+
+  const password = document.getElementById("password");
+  const passwordError = document.getElementById("passwordError");
+  const passwordSuccess = document.getElementById("passwordSuccess");
+
+  const confirmPassword = document.getElementById("confirmPassword");
+  const confirmPasswordError = document.getElementById("confirmPasswordError");
+
+  function validateEmail(value) {
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@christuniversity\.in$/;
+    return emailPattern.test(value);
+  }
+
+  function validatePassword(value) {
+    const passwordPattern = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+    return passwordPattern.test(value);
+  }
+
+  document.getElementById("mentorForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    if (!validateEmail(email.value)) {
+      alert("Please enter a valid Christ University email");
+      return;
+    }
+
+    if (!validatePassword(password.value)) {
+      alert("Password too weak");
+      return;
+    }
+
+    if (confirmPassword.value !== password.value) {
+      alert("Passwords do not match.");
+      return;
+    }
+
+    // ✅ Collect data
+    const data = {
+      name: document.getElementById("name").value,
+      mentor_code: document.getElementById("mentorId").value,
+      email: email.value,
+      password: password.value
+    };
+
+    try {
+      const res = await fetch("http://localhost:5000/api/mentors/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      if (res.ok) {
+        alert("✅ Mentor registered successfully");
+        window.location.href = "../mentor/login.html";
+      } else {
+        alert("❌ " + result.message);
+      }
+    } catch (err) {
+      console.error(err);
+      alert("⚠️ Server error, please try again");
+    }
+  });
+</script>
+
+</body>
+</html>

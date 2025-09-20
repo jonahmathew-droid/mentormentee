@@ -1,0 +1,160 @@
+<!DOCTYPE html>s
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mentor–Mentee Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Dropdown menu styling */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background-color: white;
+      min-width: 160px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+      z-index: 1000;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .dropdown-menu li a {
+      color: black;
+      padding: 10px 14px;
+      text-decoration: none;
+      display: block;
+    }
+
+    .dropdown-menu li a:hover {
+      background-color: #f1f1f1;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div class="splash" aria-hidden="true">
+    <img src="images/logo.png" alt="Christ University Logo" />
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- ✅ Navbar -->
+    <header class="navbar">
+      <div class="logo">
+        <img src="images/logo.png" alt="Christ University Logo">
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="login.html">Login</a></li>
+          <!-- Register Dropdown -->
+          <li class="dropdown">
+            <a href="#">Register Now ▾</a>
+            <ul class="dropdown-menu">
+              <li><a href="mentor/register.html">Register as Mentor</a></li>
+              <li><a href="mentee/register.html">Register as Mentee</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Welcome to the Mentor–Mentee Portal</h1>
+        <p>Building stronger student–mentor connections for growth, guidance, and collaboration.</p>
+        <div class="cta-buttons">
+          <a href="login.html" class="btn-main">Get Started</a>
+          <a href="about.html" class="btn-secondary">Learn More</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="images/Mentoring-graphic.png" alt="Mentoring Image">
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+      <h2>Why Use This Portal?</h2>
+      <div class="feature-cards">
+        <div class="card">
+          <img src="images/411-4114090_transparent-business-handshake-png-business-support-icon-png.png" alt="Guidance Icon">
+          <h3>Personal Guidance</h3>
+          <p>Connect with mentors for academic and personal development.</p>
+        </div>
+        <div class="card">
+          <img src="images/2217264-200.png" alt="Support Icon">
+          <h3>Continuous Support</h3>
+          <p>Access mentorship whenever you need advice or encouragement.</p>
+        </div>
+        <div class="card">
+          <img src="images/images.png" alt="Career Icon">
+          <h3>Career Growth</h3>
+          <p>Get insights to plan your career and explore new opportunities.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats">
+      <div class="stat">
+        <h2>50+</h2>
+        <p>Students Mentored</p>
+      </div>
+      <div class="stat">
+        <h2>10+</h2>
+        <p>Dedicated Mentors</p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2025 Christ University | Mentor–Mentee Portal</p>
+      <nav>
+        <a href="index.html">Home</a> |
+        <a href="about.html">About</a> |
+        <a href="login.html">Login</a>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Splash Screen Logic -->
+  <script>
+    window.addEventListener("load", () => {
+      const splash = document.querySelector(".splash");
+      const main = document.querySelector(".main-content");
+
+      const alreadySeen = sessionStorage.getItem("splashSeen") === "1";
+
+      if (alreadySeen) {
+        splash.style.display = "none";
+        main.style.display = "block";
+        main.classList.add("fade-in");
+        return;
+      }
+
+      splash.style.display = "flex";
+      main.style.display = "none";
+
+      setTimeout(() => {
+        splash.style.display = "none";
+        main.style.display = "block";
+        main.classList.add("fade-in");
+        sessionStorage.setItem("splashSeen", "1");
+      }, 2300);
+    });
+  </script>
+</body>
+</html>

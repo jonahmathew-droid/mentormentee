@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About – Mentor–Mentee Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* Dropdown menu styling */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background-color: white;
+      min-width: 160px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+      z-index: 1000;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .dropdown-menu li a {
+      color: black;
+      padding: 10px 14px;
+      text-decoration: none;
+      display: block;
+    }
+
+    .dropdown-menu li a:hover {
+      background-color: #f1f1f1;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="images/logo.png" alt="Christ University Logo">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="login.html">Login</a></li>
+        <!-- ✅ Fixed Register dropdown -->
+        <li class="dropdown">
+          <a href="#">Register Now ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="mentee/register.html">Register as Mentee</a></li>
+            <li><a href="mentor/register.html">Register as Mentor</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero-like About Banner -->
+  <section class="about-hero">
+    <div class="about-hero-text">
+      <h1>About the Portal</h1>
+      <p>
+        The Mentor–Mentee Portal is designed to strengthen academic and personal support 
+        for students through structured mentorship. It provides a space where mentors and 
+        mentees can collaborate, set goals, track progress, and build meaningful connections.
+      </p>
+    </div>
+  </section>
+
+  <!-- About Cards -->
+  <section class="about">
+    <div class="about-cards">
+      <div class="card">
+        <img src="images/download.png" alt="Students Icon">
+        <h3>For Students</h3>
+        <p>Get guidance, set goals, and receive personalized support from faculty mentors.</p>
+      </div>
+      <div class="card">
+        <img src="images/mentor-icon.png" alt="Mentors Icon">
+        <h3>For Mentors</h3>
+        <p>Track mentee progress, share resources, and foster holistic student development.</p>
+      </div>
+      <div class="card">
+        <img src="images/mission-icon.png" alt="Mission Icon">
+        <h3>Our Mission</h3>
+        <p>To create a supportive academic environment that encourages growth and collaboration.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 Christ University | Mentor–Mentee Portal</p>
+    <nav>
+      <a href="index.html">Home</a> |
+      <a href="about.html">About</a> |
+      <a href="login.html">Login</a>
+    </nav>
+  </footer>
+</body>
+</html>

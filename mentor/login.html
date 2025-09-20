@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentor Login – Mentor–Mentee Portal</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .dropdown { position: relative; display: inline-block; }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background-color: white;
+      min-width: 160px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+      z-index: 1000;
+      list-style: none; padding: 0; margin: 0;
+    }
+    .dropdown-menu li a {
+      color: black;
+      padding: 10px 14px;
+      text-decoration: none;
+      display: block;
+    }
+    .dropdown-menu li a:hover { background-color: #f1f1f1; }
+    .dropdown:hover .dropdown-menu { display: block; }
+    .error { color: red; margin-top: 10px; text-align: center; }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="../images/logo.png" alt="Christ University Logo">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../login.html" class="active">Login</a></li>
+        <li class="dropdown">
+          <a href="#">Register Now ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="../mentee/register.html">Register as Mentee</a></li>
+            <li><a href="../mentor/register.html">Register as Mentor</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Login Section -->
+  <section class="form-section">
+    <div class="form-container">
+      <h1>Mentor Login</h1>
+      <p class="form-subtitle">Enter your Mentor Code and password to access your dashboard</p>
+      <form id="mentorLoginForm" class="form-card">
+        <div class="form-group">
+          <label for="mentorCode">Mentor Code</label>
+          <input type="text" id="mentorCode" name="mentorCode" placeholder="Enter your Mentor Code" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="btn-main">Login</button>
+        <p id="errorMsg" class="error"></p>
+      </form>
+      <p class="form-footer">
+        Don’t have an account?
+        <a href="register.html">Register as Mentor</a>
+      </p>
+    </div>
+  </section>
+  <script>
+    document.getElementById("mentorLoginForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const mentor_code = document.getElementById("mentorCode").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const errorMsg = document.getElementById("errorMsg");
+      if (!mentor_code || !password) {
+        errorMsg.textContent = "Mentor Code and password are required";
+        return;
+      }
+      try {
+        const res = await fetch("http://localhost:5000/api/mentors/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mentor_code, password })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errorMsg.textContent = data.message || "Login failed";
+          return;
+        }
+        localStorage.setItem("mentorId", data.mentor.id);
+        window.location.href = "mentordash.html";
+      } catch (err) {
+        errorMsg.textContent = "Server error. Try again later.";
+      }
+    });
+  </script>
+</body>
+</html>
